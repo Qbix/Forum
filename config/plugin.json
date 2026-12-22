@@ -1,0 +1,113 @@
+{
+	"Q": {
+		"pluginInfo": {
+			"Forum": {
+				"version": "0.1",
+				"compatible": "0.1",
+				"requires": {
+					"Q": "1.0",
+					"Users": "1.0",
+					"Streams": "1.0"
+				},
+				"permissions": [],
+				"connections": [
+					"Users",
+					"Streams"
+				]
+			}
+		},
+		"handlersBeforeEvent": {},
+		"handlersAfterEvent": {},
+		"routes@end": {},
+		"routes": {},
+		"web": {},
+		"javascript": {},
+		"text": {},
+		"images": {}
+	},
+	"Streams": {
+		"types": {
+			"Forum/category": {
+				"emoji": "\ud83d\udcc1",
+				"create": true,
+				"edit": [
+					"title",
+					"content",
+					"icon"
+				],
+				"defaults": {
+					"title": "Untitled Category",
+					"icon": "Streams/category",
+					"readLevel": 40,
+					"writeLevel": 10,
+					"adminLevel": 20
+				},
+				"relations": [
+					"Forum/subcategory",
+					"Forum/topic"
+				]
+			},
+			"Forum/topic": {
+				"emoji": "\ud83d\udde8\ufe0f",
+				"create": true,
+				"edit": [
+					"title",
+					"icon"
+				],
+				"defaults": {
+					"title": "Untitled Topic",
+					"icon": "Streams/chat",
+					"readLevel": 40,
+					"writeLevel": 23,
+					"adminLevel": 20
+				},
+				"messages": {
+					"Forum/post": {
+						"post": true
+					},
+					"Forum/edit": {
+						"post": true
+					},
+					"Forum/remove": {
+						"post": true
+					}
+				},
+				"relations": [
+					"Forum/tag"
+				]
+			},
+			"Forum/tag": {
+				"emoji": "\ud83c\udff7\ufe0f",
+				"create": true,
+				"edit": [
+					"title"
+				],
+				"defaults": {
+					"title": "Untitled Tag",
+					"icon": "Streams/interest/default",
+					"readLevel": 40,
+					"writeLevel": 0,
+					"adminLevel": 0
+				},
+				"relations": [
+					"Forum/topic"
+				]
+			}
+		}
+	},
+	"Forum": {
+		"import": {
+			"skipPrivateMessages": true,
+			"skipWhispers": true,
+			"batchSize": 500
+		}
+	},
+	"Users": {
+		"validate": {
+			"username": {
+				"min": 3,
+				"max": 60
+			}
+		}
+	}
+}

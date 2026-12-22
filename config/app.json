@@ -1,0 +1,237 @@
+{
+	"Q": {
+		"app": "Forum",
+		"appInfo" : {
+			"version" : "0.1",
+			"compatible": "0.1",
+			"requires": {
+				"Q": "1.0",
+				"Users": "1.0.4",
+				"Streams": "1.0.5"
+			},
+			"recognizes": {
+				"Q": "1.0",
+				"Users": "1.0.4",
+				"Streams": "1.0.5"
+			},
+			"connections": []
+		},
+		"plugins": ["Users", "Streams"],
+		"handlersBeforeEvent": {
+			"Q/responseExtras": ["Forum/before/Q_responseExtras"]
+		},
+		"handlersAfterEvent": {
+			"Q/configure": ["Forum/after/Q_configure"]
+		},
+		"routes": {
+			"categories": {"module": "Forum", "action": "categories"},
+			"category/:categoryId": {"module": "Forum", "action": "category"},
+			"topic/:topicId": {"module": "Forum", "action": "topic"},
+			"newTopic": {"module": "Forum", "action": "newTopic"},
+			"user/:userId": {"module": "Forum", "action": "user"},
+			"search": {"module": "Forum", "action": "search"},
+			"admin": {"module": "Forum", "action": "admin"},
+			"import": {"module": "Forum", "action": "import"},
+			"messages": {"module": "Forum", "action": "messages"},
+			"facebook/:action": {"module": "Forum", "facebook": 1},
+			":action": {"module": "Forum", "": "Forum/moduleCanHandle"},
+			"": {"module": "Forum", "action": "categories"}
+		},
+		"response": {
+			"slotNames": ["dashboard", "content", "dialogs", "title", "notices"],
+			"ajax": [],
+			"layout": {
+				"desktop": "Forum/layout/desktop.php",
+				"tablet": "Forum/layout/tablet.php",
+				"mobile": "Forum/layout/mobile.php",
+				"sidebar": true
+			},
+			"tabs": {
+				"mobile": {
+					"windowThemeColors": {
+						
+					}
+				} 
+			},
+			"cacheBaseUrl": "https://forum.intercept"
+		},
+		"exception": {
+			"showTrace": true,
+			"showFileAndLine": true
+		},
+		"node": {
+			"headers": {
+				"Access-Control-Allow-Origin": "*"
+			}
+		},
+		"web": {
+			"languages": {"en": 1},
+			"contentSecurityPolicy": {
+				"script": [
+					"https://maps.googleapis.com",
+					"https://www.google-analytics.com",
+					"https://www.gstatic.com",
+					"https://www.googletagmanager.com",
+					"https://www.google.com",
+					"https://s.ytimg.com",
+					"https://snap.licdn.com",
+					"https://calendly.com",
+					"https://cdn.ethers.io"
+				]
+			}
+		},
+		"bundle": {
+			"exclude": {
+				"Forum": [
+					"action.php", "batch.php", "index.php", "fast.php", "Q.inc.php",
+					".htaccess", "Q/uploads"
+				]
+			}
+		},
+		"javascript": {
+			"uris": ["Forum/home"]
+		},
+		"environments": {
+			"live": {
+				"files": {
+					"{{Q}}/css/Q.css": "css/all.css",
+					"{{Users}}/css/Users.css": "css/all.css",
+					"{{Streams}}/css/Streams.css": "css/all.css",
+					"css/Forum.css": "css/all.css",
+					"{{Q}}/js/jquery-3.2.1.min.js": "js/all.js",
+					"{{Q}}/js/handlebars-v4.0.10.min.js": "js/all.js",
+					"{{Q}}/js/Q.js": "js/all.js",
+					"{{Users}}/js/Users.js": "js/all.js",
+					"{{Streams}}/js/Streams.js": "js/all.js",
+					"js/Forum.js": "js/all.js"
+				},
+				"urls": {
+					"caching": true,
+					"integrity": true
+				}
+			},
+			"test": {
+				"urls": {
+					"caching": true
+				}
+			}
+		},
+		"text": {
+			"useLocale": false, /* run translate.php script first */
+			"Forum": {
+				"dashboard.php": ["Forum/content"],
+				"content": {
+					"*": ["Forum/content"]
+				},
+				"email": {
+					"*": ["Forum/email"]
+				},
+				"mobile": {
+					"*": ["Forum/mobile"]
+				},
+				"dialogs": {
+					"*": ["Forum/dialogs"]
+				},
+				"invitations": {
+					"*": ["Forum/invitations"]
+				}
+			}
+		}
+	},
+	"Users": {
+		"transactional": {
+			"activation": {
+				"subject": ["Forum/email", ["activation", "Subject"]],
+				"body": "Forum/email/activation.php",
+				"sms": "Forum/sms/activation.php"
+			},
+			"identifier": {
+				"subject": ["Forum/email", ["identifier", "Subject"]],
+				"body": "Forum/email/addEmail.php",
+				"sms": "Forum/sms/addMobile.php"
+			},
+			"resend": {
+				"subject": ["Forum/email", ["resend", "Subject"]],
+				"body": "Forum/email/resend.php",
+				"sms": "Forum/sms/resend.php"
+			},
+			"authenticated": {
+				"subject": false,
+				"body": false
+			}
+		},
+		"uris": {
+			"Forum/afterActivate": "Forum/home",
+			"Forum/successUrl": "Forum/home"
+		},
+		"login": {
+			"identifierType": "email,mobile"
+		},
+		"onInsert": {
+			"labels": {
+				"Users/friends": ["Friends", "labels/Users/friends"],
+				"Users/family": ["Family", "labels/Users/family"],
+				"Users/business": ["Business", "labels/Users/business"],
+				"Users/dating": ["Dating", "labels/Users/dating"]
+			},
+			"roles": {
+				"Users/owners": ["Owners", "labels/Users/owners"],
+				"Users/admins": ["Admins", "labels/Users/admins"],
+				"Users/members": ["Members", "labels/Users/members"],
+				"Users/guests": ["Guests", "labels/Users/guests"],
+				"Users/hidden": ["Hidden", "labels/Users/hidden"]
+			}
+		},
+		"quotas": {
+			"Streams/invite": {
+				"604800": {
+					"": 50,
+					"Users/admins": 10000
+				}
+			}
+		}
+	},
+	"Streams": {
+		"possibleUserStreams": {
+			"Streams/user/birthday": true,
+			"Streams/user/gender": true,
+			"Streams/user/height": true
+		},
+		"notifications": {
+			"onlyIfAllClientsOffline": true
+		}
+	},
+	"Assets": {
+		"transactional": {
+			"charge": {
+				"subject": {"replace": ["Forum/content", ["notifications", "ChargeProcessedFor"]]},
+				"body": "Forum/email/charge.php",
+				"sms": "Forum/sms/charge.php"
+			},
+			"charged": {
+				"subject": {"replace": ["Forum/content", ["notifications", "ThankForPayment"]]},
+				"body": "Forum/email/charged.php",
+				"sms": "Forum/sms/charged.php"
+			},
+			"startSubscription": {
+				"subject": {"replace": ["Forum/content", ["notifications", "SubscribedToPlan"]]},
+				"body": "Forum/email/startSubscription.php",
+				"sms": "Forum/sms/startSubscription.php"
+			},
+			"startedSubscription": {
+				"subject": {"replace": ["Forum/content", ["notifications", "YouSubscribedToPlan"]]},
+				"body": "Forum/email/startedSubscription.php",
+				"sms": "Forum/sms/startedSubscription.php"
+			}
+		}
+	},
+	"Websites": {
+		"seoReload": true,
+		"permalinks": {
+			"routes": {},
+			"actions": {
+				"Forum": { /* actions that may get permalinks */ }
+			}
+		}
+	}
+}
