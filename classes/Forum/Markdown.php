@@ -67,6 +67,11 @@ class Forum_Markdown
 		// Horizontal rules
 		$text = preg_replace('/^[-*_]{3,}$/m', '<hr>', $text);
 
+		// Only web, mail and same-site addresses may be linked or shown: never javascript: or data:
+		$text = preg_replace(
+			'~\]\((?!https?://|mailto:|/|\#)[^)\s]*~i', '](#', $text
+		);
+
 		// Images ![alt](url)
 		$text = preg_replace(
 			'/!\[([^\]]*)\]\(([^)\s]+?)(?:\s+&quot;([^&]*)&quot;)?\)/',
